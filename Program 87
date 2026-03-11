@@ -1,0 +1,43 @@
+# Weighted Graph Real-Time Example
+# Road network between cities
+
+class WeightedGraph:
+    def __init__(self):
+        self.graph = {}
+
+    # Add vertex
+    def add_vertex(self, vertex):
+        if vertex not in self.graph:
+            self.graph[vertex] = []
+
+    # Add edge with weight
+    def add_edge(self, v1, v2, weight):
+        self.graph[v1].append((v2, weight))
+        self.graph[v2].append((v1, weight))  # undirected graph
+
+    # Display graph
+    def display_graph(self):
+        print("\nWeighted Graph (City Distance Network):\n")
+        for vertex in self.graph:
+            print(vertex, "->", self.graph[vertex])
+
+
+# Create graph object
+g = WeightedGraph()
+
+# Add vertices (cities)
+g.add_vertex("Chennai")
+g.add_vertex("Salem")
+g.add_vertex("Erode")
+g.add_vertex("Coimbatore")
+g.add_vertex("Madurai")
+
+# Add edges with weights (distance in km)
+g.add_edge("Chennai", "Salem", 340)
+g.add_edge("Salem", "Erode", 65)
+g.add_edge("Erode", "Coimbatore", 100)
+g.add_edge("Salem", "Madurai", 240)
+g.add_edge("Madurai", "Chennai", 460)
+
+# Display the graph
+g.display_graph()
